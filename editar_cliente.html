@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Editar cliente</h2>
+
+{% if cliente %}
+
+<form action="/clientes/{{ cliente[0] }}/atualizar" method="post">
+    <input type="text" name="nome" value="{{ cliente[1] }}" required>
+    <button type="submit">Salvar alterações</button>
+</form>
+
+{% else %}
+
+<p>Cliente não encontrado ou função ainda não implementada.</p>
+
+{% endif %}
+
+<a href="/clientes">Voltar para clientes</a>
+
+{% endblock %}

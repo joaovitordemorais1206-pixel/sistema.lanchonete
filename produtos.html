@@ -1,0 +1,43 @@
+    {% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Produtos</h2>
+
+<form action="/produtos/cadastrar" method="post">
+    <input type="text" name="nome" placeholder="Nome do produto" required>
+    <input type="number" name="valor_sugerido" placeholder="Valor sugerido" step="0.01" required>
+    <button type="submit">Cadastrar produto</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Produto</th>
+            <th>Valor sugerido</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for produto in produtos %}
+        <tr>
+            <td>{{ produto[0] }}</td>
+            <td>{{ produto[1] }}</td>
+            <td>R$ {{ produto[2] }}</td>
+            <td>
+                <div class="acoes">
+                    <a class="botao-link" href="/produtos/{{ produto[0] }}/editar">Editar</a>
+
+                    <form action="/produtos/{{ produto[0] }}/excluir" method="post" style="margin: 0;">
+                        <button class="botao-excluir" type="submit">Excluir</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
